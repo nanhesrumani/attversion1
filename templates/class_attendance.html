@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Class Attendance</title>
+    <link rel="stylesheet" href="/static/style2.css">
+</head>
+<body>
+
+<h1>{{ class_info.course_name }} ({{ class_info.course_code }})</h1>
+
+<p>
+    <b>Date:</b> {{ date }} <br>
+    <b>Time:</b> {{ class_info.start_time }} – {{ class_info.end_time }} <br>
+    <b>Room:</b> {{ class_info.room }} <br>
+    <b>Instructor:</b> {{ class_info.instructor }}
+</p>
+
+<table border="1" width="60%">
+<tr>
+    <th>SID</th>
+    <th>Name</th>
+    <th>Status</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s.sid }}</td>
+    <td>{{ s.name }}</td>
+    <td>
+        {% if s.status == 'Present' %}
+            <span style="color:green;"><b>Present</b></span>
+        {% else %}
+            <span style="color:red;"><b>Absent</b></span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/timetable?date={{ date }}">⬅ Back to Timetable</a>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Facial Recognition Attendance</h1>
+<p>Live attendance records</p>
+
+<form action="/search" method="get">
+    <input type="text" name="sid" placeholder="Student ID"
+           value="{{ request.args.get('sid','') }}">
+    <input type="text" name="name" placeholder="Student Name"
+           value="{{ request.args.get('name','') }}">
+    <button type="submit">Search</button>
+    <a href="/">Clear</a>
+</form>
+
+<br>
+
+<a href="/timetable"><b>📅 View Timetable</b></a>
+
+<br><br>
+
+<table border="1" width="100%">
+    <tr>
+        <th>SID</th>
+        <th>Name</th>
+        <th>Date & Time</th>
+        <th>Score</th>
+        <th>Region</th>
+        <th>Method</th>
+    </tr>
+
+    {% if data %}
+        {% for row in data %}
+        <tr>
+            <td>{{ row.sid }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.ts }}</td>
+            <td>{{ "%.2f"|format(row.score) }}</td>
+            <td>{{ row.region }}</td>
+            <td>{{ row.method }}</td>
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="6" align="center">No records found</td>
+        </tr>
+    {% endif %}
+</table>
+
+</body>
+</html>

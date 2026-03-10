@@ -1,0 +1,14 @@
+opencv-python
+pillow
+insightface
+ipywidgets
+mysql-connector-python
+google-api-python-client
+google-auth
+google-auth-oauthlib
+ipython
+onnxruntime
+numpy
+flask
+waitress
+pandas
